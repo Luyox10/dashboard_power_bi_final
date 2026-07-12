@@ -137,7 +137,7 @@ def update_mapa(estados, meses, climas, tipos, n_points):
 
     dec_col = "Decesos" if "Decesos" in df_geo.columns else None
 
-    fig = px.scatter_mapbox(
+    fig = px.scatter_map(
         df_geo,
         lat="Latitud",
         lon="Longitud",
@@ -148,7 +148,7 @@ def update_mapa(estados, meses, climas, tipos, n_points):
         size_max=7,
         zoom=3.5,
         center={"lat": 39.5, "lon": -98.35},
-        mapbox_style="open-street-map",
+        map_style="open-street-map",
         hover_data=_hover,
         template=PLOTLY_TEMPLATE,
         opacity=0.75,
@@ -179,7 +179,7 @@ def update_mapa(estados, meses, climas, tipos, n_points):
         coloraxis_colorbar=dict(
             title="Fallecidos",
             tickfont=dict(size=10, color="#4a5568"),
-            titlefont=dict(size=11, color="#4a5568"),
+            title_font=dict(size=11, color="#4a5568"),
             thickness=12, len=0.55,
         ),
         font=dict(family="Inter, sans-serif", size=11, color="#1a202c"),

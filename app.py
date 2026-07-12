@@ -28,21 +28,43 @@ app = dash.Dash(
 server = app.server
 app.layout = build_app_layout()
 
+# Registrar la app como instancia activa de Dash antes de importar páginas
+# para que los @callback de cada módulo se asocien a esta app (Dash 4.x)
+dash.register_page = lambda *a, **kw: None  # no-op guard
 
-@callback(
+# Importar páginas para que sus @callback queden en GLOBAL_CALLBACK_MAP
+import pages.dashboard  # noqa: E402
+import pages.estados   # noqa: E402
+import pages.clima     # noqa: E402
+import pages.causas    # noqa: E402
+import pages.mapa      # noqa: E402
+import pages.dataset   # noqa: E402
+import pages.acerca    # noqa: E402
+
+# Dash 4.x: transferir GLOBAL_CALLBACK_MAP → app.callback_map manualmente
+# (normalmente ocurre en _generate_scripts_html, pero lo forzamos aquí)
+from dash import _callback as _cb_module
+for _k in list(_cb_module.GLOBAL_CALLBACK_MAP):
+    if _k not in app.callback_map:
+        app.callback_map[_k] = _cb_module.GLOBAL_CALLBACK_MAP.pop(_k)
+app._callback_list.extend(_cb_module.GLOBAL_CALLBACK_LIST)
+_cb_module.GLOBAL_CALLBACK_LIST.clear()
+
+
+@app.callback(
     Output("page-content", "children"),
     Output("topbar-title", "children"),
     Input("url", "pathname"),
 )
 def render_page(pathname: str):
     """Enruta la URL al módulo de página correspondiente."""
-    import pages.dashboard as pg_dashboard
-    import pages.estados as pg_estados
-    import pages.clima as pg_clima
-    import pages.causas as pg_causas
-    import pages.mapa as pg_mapa
-    import pages.dataset as pg_dataset
-    import pages.acerca as pg_acerca
+    pg_dashboard = pages.dashboard
+    pg_estados   = pages.estados
+    pg_clima     = pages.clima
+    pg_causas    = pages.causas
+    pg_mapa      = pages.mapa
+    pg_dataset   = pages.dataset
+    pg_acerca    = pages.acerca
 
     route_map = {
         "/":         (pg_dashboard.layout, PAGE_TITLES.get("/", "Dashboard")),
@@ -78,4 +100,4 @@ if __name__ == "__main__":
     print("  Dashboard Accidentes USA 2022")
     print("  Iniciando servidor en http://127.0.0.1:8050")
     print("=" * 60)
-    app.run(debug=True, host="127.0.0.1", port=8050)
+    app.run(debug=True, host="127.0.0.1", port=8050, use_reloader=False)

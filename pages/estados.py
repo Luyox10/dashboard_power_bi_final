@@ -113,7 +113,7 @@ def update_choropleth(_):
         coloraxis_colorbar=dict(
             title="Accidentes",
             tickfont=dict(size=10, color="#4a5568"),
-            titlefont=dict(size=11, color="#4a5568"),
+            title_font=dict(size=11, color="#4a5568"),
             thickness=12, len=0.6,
         ),
     )
@@ -253,7 +253,7 @@ def update_scatter_comp(_):
         coloraxis_colorbar=dict(
             title="Tasa fall. %",
             tickfont=dict(size=9, color="#4a5568"),
-            titlefont=dict(size=10, color="#4a5568"),
+            title_font=dict(size=10, color="#4a5568"),
             thickness=10, len=0.5,
         ),
         showlegend=False,

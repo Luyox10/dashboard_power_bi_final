@@ -270,9 +270,9 @@ def update_dashboard(estados, meses, climas, tipos):
             xaxis=dict(gridcolor="#e2e8f0", tickangle=-30,
                         tickfont=dict(size=10), linecolor="#e2e8f0"),
             yaxis=dict(title="Accidentes", gridcolor="#e2e8f0",
-                        titlefont=dict(size=11), tickfont=dict(size=10)),
+                        title_font=dict(size=11), tickfont=dict(size=10)),
             yaxis2=dict(title="Fallecidos", overlaying="y", side="right",
-                         gridcolor="rgba(0,0,0,0)", titlefont=dict(size=11),
+                         gridcolor="rgba(0,0,0,0)", title_font=dict(size=11),
                          tickfont=dict(size=10)),
             hovermode="x unified",
             height=300,
@@ -412,7 +412,7 @@ def update_dashboard(estados, meses, climas, tipos):
         fig_mapa = empty_figure("⚠️ Sin datos geográficos para los filtros aplicados")
     else:
         _dec_col = "Decesos" if "Decesos" in df_geo.columns else None
-        fig_mapa = px.scatter_mapbox(
+        fig_mapa = px.scatter_map(
             df_geo,
             lat="Latitud",
             lon="Longitud",
@@ -423,7 +423,7 @@ def update_dashboard(estados, meses, climas, tipos):
             size_max=7,
             zoom=3.2,
             center={"lat": 39.5, "lon": -98.35},
-            mapbox_style="open-street-map",
+            map_style="open-street-map",
             hover_data=_HOVER_COLS,
             template=PLOTLY_TEMPLATE,
             opacity=0.75,
@@ -445,7 +445,7 @@ def update_dashboard(estados, meses, climas, tipos):
             coloraxis_colorbar=dict(
                 title="Fallecidos",
                 tickfont=dict(size=10, color="#4a5568"),
-                titlefont=dict(size=11, color="#4a5568"),
+                title_font=dict(size=11, color="#4a5568"),
                 thickness=12, len=0.6,
             ),
             font=dict(family="Inter, sans-serif", size=11),

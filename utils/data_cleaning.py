@@ -233,7 +233,9 @@ def _step_fix_personas(df, log):
 
 
 def _step_fix_negatives(df, log):
-    numeric_cols = df.select_dtypes(include=[np.number]).columns
+    # Latitud/Longitud excluidas: las longitudes de EE.UU. son negativas por definición
+    _SKIP = {"Latitud", "Longitud"}
+    numeric_cols = [c for c in df.select_dtypes(include=[np.number]).columns if c not in _SKIP]
     neg_cols = []
     for col in numeric_cols:
         mask = df[col] < 0
