@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: dashboard-accidentes-usa-2022
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:server --workers 1 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.0
